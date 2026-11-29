@@ -911,14 +911,16 @@
             transition: filter 0.25s ease, border-color 0.25s ease;
         }
 
-        /* --- CENTRO CON ANELLO DIREZIONE SEMPRE VISIBILE + LED CUMULO +2/+4 --- */
+        /* --- CENTRO CON ANELLO DIREZIONE + RIQUADRO DEDICATO CUMULO +2/+4 --- */
         #centerArea {
             grid-area: center;
             position: relative;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 46px 56px;
+            gap: 10px;
+            padding: 36px 56px;
         }
 
         .direction-ring-wrap {
@@ -953,82 +955,44 @@
             animation: spinCCW 11s linear infinite;
         }
 
-        /* Aura LED, onda e Contatore Cumulo +2 / +4 al centro */
-        .stack-led-aura {
-            position: absolute;
-            width: 256px;
-            height: 176px;
-            border-radius: 36px;
-            pointer-events: none;
-            z-index: 3;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
-
-        .stack-led-aura::after {
-            content: "";
-            position: absolute;
-            inset: -10px;
-            border-radius: 44px;
-            border: 2px solid transparent;
-            opacity: 0;
-        }
-
-        .stack-led-aura.active-draw2 {
-            opacity: 1;
-            border: 2.5px solid #ff4757;
-            box-shadow:
-                0 0 30px rgba(255, 71, 87, 0.8),
-                0 0 64px rgba(255, 71, 87, 0.45),
-                inset 0 0 28px rgba(255, 71, 87, 0.5);
-            animation: ledPulseRed 0.78s ease-in-out infinite alternate;
-        }
-
-        .stack-led-aura.active-draw2::after {
-            border-color: rgba(255, 94, 87, 0.75);
-            animation: stackWave 1.3s ease-out infinite;
-        }
-
-        .stack-led-aura.active-wild4 {
-            opacity: 1;
-            border: 2.5px solid #f1c40f;
-            box-shadow:
-                0 0 34px rgba(241, 196, 15, 0.9),
-                0 0 72px rgba(231, 76, 60, 0.6),
-                inset 0 0 30px rgba(241, 196, 15, 0.5);
-            animation: ledPulseGold 0.7s ease-in-out infinite alternate;
-        }
-
-        .stack-led-aura.active-wild4::after {
-            border-color: rgba(253, 224, 71, 0.85);
-            animation: stackWave 1.15s ease-out infinite;
-        }
-
-        .stack-counter-pill {
-            position: absolute;
-            top: 4px;
-            left: 50%;
-            transform: translateX(-50%);
+        /* Riquadro a sé per Cumulo +2 / +4 in palette tavolo scuro + oro */
+        .stack-box-card {
+            position: relative;
             z-index: 25;
-            background: linear-gradient(180deg, #ff5e57 0%, #c0392b 100%);
-            color: #ffffff;
-            border: 2px solid #ffffff;
-            padding: 4px 15px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 0.8px;
-            box-shadow: 0 0 22px rgba(255, 71, 87, 0.9);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(175deg, rgba(16, 32, 22, 0.97) 0%, rgba(7, 14, 10, 0.98) 100%);
+            border: 2px solid #f1c40f;
+            border-radius: 14px;
+            padding: 6px 14px;
+            box-shadow:
+                0 10px 24px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(255, 255, 255, 0.08) inset;
             pointer-events: none;
             white-space: nowrap;
-            animation: stackPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+            animation: stackCardEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
-        .stack-counter-pill.wild4-pill {
+        .stack-box-card.pulse-bump {
+            animation: stackCardBump 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .stack-box-label {
+            font-size: 9.5px;
+            letter-spacing: 0.9px;
+            color: #cbd5e1;
+            text-transform: uppercase;
+        }
+
+        .stack-box-value {
             background: linear-gradient(180deg, #ffe066 0%, #f1c40f 100%);
-            color: #0b130e;
-            border-color: #ffffff;
-            box-shadow: 0 0 26px rgba(241, 196, 15, 0.98);
+            color: #09110c;
+            padding: 2px 9px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
         }
 
         .center-cards {
@@ -1305,10 +1269,11 @@
                 font-size: 8px;
                 margin: -12px 0;
             }
-            #centerArea { padding: 30px 30px; }
+            #centerArea { padding: 26px 28px; gap: 8px; }
             .direction-ring-wrap { width: 214px; height: 214px; }
-            .stack-led-aura { width: 182px; height: 128px; border-radius: 26px; }
-            .stack-counter-pill { font-size: 10.5px; padding: 3px 10px; top: 2px; }
+            .stack-box-card { padding: 5px 11px; gap: 7px; border-radius: 12px; }
+            .stack-box-label { font-size: 8px; }
+            .stack-box-value { font-size: 10.5px; padding: 2px 7px; }
             .center-cards { gap: 14px; }
             .card {
                 width: 68px;
@@ -1437,21 +1402,14 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(-360deg); }
         }
-        @keyframes ledPulseRed {
-            0% { transform: scale(0.98); opacity: 0.78; }
-            100% { transform: scale(1.04); opacity: 1; }
+        @keyframes stackCardEnter {
+            0% { transform: translateY(-6px) scale(0.92); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
         }
-        @keyframes ledPulseGold {
-            0% { transform: scale(0.98); opacity: 0.82; }
-            100% { transform: scale(1.05); opacity: 1; }
-        }
-        @keyframes stackWave {
-            0% { transform: scale(0.98); opacity: 0.85; }
-            100% { transform: scale(1.12); opacity: 0; }
-        }
-        @keyframes stackPop {
-            0% { transform: translateX(-50%) scale(0.65); }
-            100% { transform: translateX(-50%) scale(1); }
+        @keyframes stackCardBump {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.08); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 22px rgba(241, 196, 15, 0.55); }
+            100% { transform: scale(1); }
         }
         @keyframes challengePulse {
             0% { transform: translateY(-50%) scale(1); }
@@ -1637,8 +1595,10 @@
         <div id="seatRightBox" class="seat-right"></div>
 
         <div id="centerArea">
-            <div id="stackLedAura" class="stack-led-aura" aria-hidden="true"></div>
-            <div id="stackCounterPill" class="stack-counter-pill hidden">CUMULO +2</div>
+            <div id="stackBoxCard" class="stack-box-card hidden">
+                <span class="stack-box-label">CUMULO ATTIVO</span>
+                <span id="stackBoxValue" class="stack-box-value">+2</span>
+            </div>
 
             <div id="directionRingWrap" class="direction-ring-wrap" aria-hidden="true">
                 <svg id="directionRingSvg" class="direction-ring-svg" viewBox="0 0 280 280">
@@ -1733,6 +1693,7 @@
         let currentTurn = 0;
         let direction = 1;
         let lastRenderedDirection = 1;
+        let lastRenderedStack = 0;
         let topCard = null;
         let currentColor = "red";
         let pileTilt = 0;
@@ -2637,7 +2598,6 @@
                 lblEl.innerText = colorLabels[solidCol] || solidCol.toUpperCase();
             }
 
-            const stackTag = drawStack > 0 ? ` (+${drawStack})` : "";
             const chainTag = chainedValue ? ` • CATENA ${chainedValue.toUpperCase()}` : (drewThisTurn ? " • PESCA SUBITO O PASSA" : "");
             const turnLabel = isDealing
                 ? "🃏 DISTRIBUZIONE CARTE..."
@@ -2648,21 +2608,24 @@
                         : (iAmBlocked
                             ? `🚫 SEI STATO BLOCCATO • TURNO: ${(activeSeat ? activeSeat.name : "AVVERSARIO").toUpperCase()}`
                             : `🔴 TURNO: ${(activeSeat ? activeSeat.name : "AVVERSARIO").toUpperCase()}`)));
-            document.getElementById("turnIndicator").innerText = turnLabel + stackTag + chainTag;
+            document.getElementById("turnIndicator").innerText = turnLabel + chainTag;
 
-            const stackAura = document.getElementById("stackLedAura");
-            const stackPill = document.getElementById("stackCounterPill");
-            if (stackAura && stackPill) {
-                stackAura.classList.remove("active-draw2", "active-wild4");
+            const stackCard = document.getElementById("stackBoxCard");
+            const stackVal = document.getElementById("stackBoxValue");
+            if (stackCard && stackVal) {
                 if (drawStack > 0 && gameActive && !isDealing) {
-                    const isWild4Stack = topCard && topCard.value === "wild4";
-                    stackAura.classList.add(isWild4Stack ? "active-wild4" : "active-draw2");
-                    stackPill.classList.remove("hidden", "wild4-pill");
-                    if (isWild4Stack) stackPill.classList.add("wild4-pill");
-                    stackPill.innerText = `⚡ CUMULO +${drawStack}`;
+                    stackCard.classList.remove("hidden");
+                    stackVal.innerText = `+${drawStack}`;
+                    if (drawStack !== lastRenderedStack) {
+                        stackCard.classList.remove("pulse-bump");
+                        void stackCard.offsetWidth;
+                        stackCard.classList.add("pulse-bump");
+                    }
                 } else {
-                    stackPill.classList.add("hidden");
+                    stackCard.classList.add("hidden");
+                    stackCard.classList.remove("pulse-bump");
                 }
+                lastRenderedStack = drawStack;
             }
 
             const deckEl = document.getElementById("deck");
@@ -3009,6 +2972,7 @@
             currentTurn = 0;
             direction = 1;
             lastRenderedDirection = 1;
+            lastRenderedStack = 0;
             drawStack = 0;
             chainedValue = null;
             drewThisTurn = false;
