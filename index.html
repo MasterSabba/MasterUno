@@ -22,7 +22,9 @@
             position: relative;
             color: #ffffff;
             font-family: 'Arial Black', sans-serif;
-            background: radial-gradient(circle at 50% 48%, #1f5837 0%, #07140c 92%);
+            background:
+                radial-gradient(circle at 50% 45%, rgba(46, 204, 113, 0.16) 0%, transparent 48%),
+                radial-gradient(circle at 50% 48%, #1d5736 0%, #07140c 92%);
         }
 
         .hidden { display: none !important; }
@@ -30,12 +32,12 @@
         /* --- PULSANTE X SOLO NELLA SCHERMATA INIZIALE --- */
         .exit-button {
             position: fixed;
-            top: max(12px, env(safe-area-inset-top));
-            left: max(12px, env(safe-area-inset-left));
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            background: #0b140f;
+            top: max(14px, env(safe-area-inset-top));
+            left: max(14px, env(safe-area-inset-left));
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: rgba(11, 20, 15, 0.95);
             border: 2px solid #f1c40f;
             font-size: 1.5rem;
             line-height: 1;
@@ -47,10 +49,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+            transition: transform 0.14s ease, background 0.14s ease;
         }
-        .exit-button:hover { color: #f1c40f; }
+        .exit-button:hover { background: #f1c40f; color: #09110c; transform: scale(1.05); }
 
-        /* --- INTERFACCIA INIZIALE --- */
+        /* --- INTERFACCIA INIZIALE RIVOLUZIONATA --- */
         #startScreen {
             position: fixed;
             inset: 0;
@@ -58,9 +62,10 @@
             align-items: center;
             justify-content: center;
             background:
-                radial-gradient(circle at 18% 15%, rgba(241, 196, 15, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 82% 85%, rgba(39, 174, 96, 0.22) 0%, transparent 50%),
-                linear-gradient(155deg, #0b1d12 0%, #050c08 100%);
+                radial-gradient(circle at 15% 18%, rgba(241, 196, 15, 0.2) 0%, transparent 42%),
+                radial-gradient(circle at 85% 82%, rgba(39, 174, 96, 0.28) 0%, transparent 48%),
+                radial-gradient(circle at 50% 50%, rgba(214, 48, 49, 0.1) 0%, transparent 60%),
+                linear-gradient(155deg, #0b1f13 0%, #040906 100%);
             z-index: 2000;
             padding: 16px;
             overflow-y: auto;
@@ -68,29 +73,38 @@
 
         .arena-hub {
             width: 100%;
-            max-width: 820px;
-            background: rgba(9, 17, 12, 0.94);
+            max-width: 880px;
+            background: linear-gradient(175deg, rgba(14, 28, 20, 0.96) 0%, rgba(7, 14, 10, 0.98) 100%);
             border: 2.5px solid #f1c40f;
-            border-radius: 28px;
-            padding: 20px 22px;
+            border-radius: 30px;
+            padding: 22px 24px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.72);
-            animation: hubReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+            gap: 18px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.82),
+                0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+                0 0 40px rgba(241, 196, 15, 0.12);
+            animation: hubReveal 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
-        .hub-top {
+        .hub-hero {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding-left: 44px;
-            padding-bottom: 12px;
-            border-bottom: 1.5px solid rgba(241, 196, 15, 0.24);
+            gap: 14px;
+            padding-left: 46px;
+            padding-bottom: 14px;
+            border-bottom: 1.5px solid rgba(241, 196, 15, 0.22);
         }
 
-        .hub-brand {
+        .hub-brand-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hub-title-row {
             display: flex;
             align-items: center;
             gap: 10px;
@@ -99,88 +113,123 @@
 
         .hub-logo {
             margin: 0;
-            font-size: clamp(22px, 4.4vw, 31px);
-            color: #f1c40f;
-            letter-spacing: 1px;
+            font-size: clamp(24px, 4.6vw, 34px);
+            background: linear-gradient(180deg, #fff3b0 0%, #f1c40f 55%, #d4ac0d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1.2px;
+        }
+
+        .hub-season-pill {
+            background: rgba(39, 174, 96, 0.2);
+            border: 1.5px solid #2ecc71;
+            color: #4ade80;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .hub-tagline {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        .hub-hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
         .btn-rules {
-            background: #132319;
+            background: linear-gradient(180deg, #1b3324 0%, #102016 100%);
             color: #f1c40f;
             border: 1.5px solid #f1c40f;
-            padding: 8px 15px;
+            padding: 9px 16px;
             border-radius: 999px;
             font-size: 11px;
             font-weight: 900;
             text-transform: uppercase;
             cursor: pointer;
-            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
         }
-        .btn-rules:hover { background: #f1c40f; color: #09110c; }
+        .btn-rules:hover { background: #f1c40f; color: #09110c; transform: translateY(-1px); }
 
         .player-config-bar {
             display: grid;
-            grid-template-columns: 1.25fr auto;
-            gap: 14px;
+            grid-template-columns: 1.3fr auto;
+            gap: 16px;
             align-items: center;
-            background: #112017;
-            border: 1.5px solid rgba(241, 196, 15, 0.25);
-            border-radius: 18px;
-            padding: 12px 14px;
+            background: linear-gradient(145deg, rgba(20, 38, 27, 0.9) 0%, rgba(10, 20, 14, 0.95) 100%);
+            border: 1.5px solid rgba(241, 196, 15, 0.28);
+            border-radius: 20px;
+            padding: 14px 16px;
         }
 
         .nick-field-wrap {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 5px;
         }
 
         .field-caption {
             font-size: 9.5px;
-            color: #94a3b8;
-            letter-spacing: 0.8px;
+            color: #f1c40f;
+            letter-spacing: 0.9px;
             text-transform: uppercase;
+            opacity: 0.85;
         }
 
         input {
             background: #060b08;
-            border: 2px solid #f1c40f !important;
-            padding: 10px 12px;
-            border-radius: 12px;
+            border: 2px solid rgba(241, 196, 15, 0.75) !important;
+            padding: 11px 13px;
+            border-radius: 13px;
             color: #ffffff;
-            font-size: 13px;
+            font-size: 13.5px;
             width: 100%;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        input:focus {
+            border-color: #fde047 !important;
+            box-shadow: 0 0 0 3px rgba(241, 196, 15, 0.2);
         }
         #nicknameInput { text-align: left; font-weight: 700; font-family: Arial, sans-serif; }
-        #friendIdInput { text-align: center; }
+        #friendIdInput { text-align: center; letter-spacing: 2px; font-family: monospace; font-weight: 900; font-size: 15px; }
 
         .opponents-box {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
 
         .pill-group {
             display: flex;
-            gap: 6px;
+            gap: 7px;
         }
 
         .count-pill {
             background: #060b08;
             color: #e2e8f0;
             border: 1.5px solid rgba(241, 196, 15, 0.35);
-            padding: 8px 14px;
-            border-radius: 11px;
+            padding: 9px 15px;
+            border-radius: 12px;
             font-size: 12px;
             font-weight: 900;
             cursor: pointer;
-            transition: transform 0.14s ease, background 0.14s ease;
+            transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
         }
-        .count-pill:hover { transform: translateY(-1px); }
+        .count-pill:hover { transform: translateY(-1px); border-color: #f1c40f; }
         .count-pill.active {
-            background: #f1c40f;
+            background: linear-gradient(180deg, #ffe066 0%, #f1c40f 100%);
             color: #09110c;
             border-color: #ffffff;
+            box-shadow: 0 4px 14px rgba(241, 196, 15, 0.38);
         }
 
         .hub-decks {
@@ -190,14 +239,20 @@
         }
 
         .deck-card {
-            background: linear-gradient(180deg, #13241a 0%, #0b150f 100%);
-            border: 1.5px solid rgba(241, 196, 15, 0.26);
-            border-radius: 22px;
+            position: relative;
+            background: linear-gradient(175deg, #162b1f 0%, #09130d 100%);
+            border: 1.5px solid rgba(241, 196, 15, 0.3);
+            border-radius: 24px;
             padding: 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 12px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .deck-card.bot-card {
+            border-color: rgba(46, 204, 113, 0.38);
         }
 
         .deck-card-head {
@@ -214,31 +269,57 @@
             text-transform: uppercase;
         }
 
-        .deck-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #27ae60;
+        .deck-mode-badge {
+            font-size: 9.5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .peer-code-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: stretch;
         }
 
         .peer-display {
-            background: #060b08;
+            background: #050a07;
             border: 2px solid #f1c40f;
-            padding: 12px;
+            padding: 11px 12px;
             border-radius: 14px;
             font-family: monospace;
             font-size: 22px;
             font-weight: 900;
-            letter-spacing: 3px;
+            letter-spacing: 3.5px;
             color: #f1c40f;
             text-align: center;
+            box-shadow: 0 0 18px rgba(241, 196, 15, 0.16) inset;
         }
+
+        .btn-invite-link {
+            background: linear-gradient(180deg, #253f2f 0%, #15261c 100%);
+            color: #fde047;
+            border: 2px solid #f1c40f;
+            border-radius: 14px;
+            padding: 0 14px;
+            font-size: 10.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+        }
+        .btn-invite-link:hover { background: #f1c40f; color: #09110c; transform: translateY(-1px); }
 
         .seats-preview {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            min-height: 28px;
+            min-height: 30px;
         }
 
         .seat-chip {
@@ -250,8 +331,9 @@
             font-size: 11px;
         }
         .seat-chip.human {
-            border-color: #27ae60;
+            border-color: #2ecc71;
             color: #4ade80;
+            background: rgba(39, 174, 96, 0.12);
         }
         .seat-chip.editable-bot {
             cursor: pointer;
@@ -260,48 +342,83 @@
             color: #fde047;
         }
 
-        .bot-summary-banner {
+        .bot-arena-preview {
             flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: #070d09;
-            border: 1.5px dashed rgba(241, 196, 15, 0.4);
-            border-radius: 16px;
-            padding: 18px 12px;
-            gap: 6px;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(46, 204, 113, 0.14) 0%, transparent 65%),
+                #060c08;
+            border: 1.5px solid rgba(46, 204, 113, 0.35);
+            border-radius: 18px;
+            padding: 16px 12px;
+            gap: 8px;
             text-align: center;
         }
 
+        .mini-cards-fan {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+        }
+
+        .mini-deco-card {
+            width: 28px;
+            height: 40px;
+            border-radius: 6px;
+            border: 1.5px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            margin: 0 -5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+        }
+        .mini-deco-card.c1 { background: #d63031; transform: rotate(-14deg); }
+        .mini-deco-card.c2 { background: #f1c40f; color: #09110c; transform: rotate(-4deg) translateY(-2px); }
+        .mini-deco-card.c3 { background: #27ae60; transform: rotate(5deg) translateY(-2px); }
+        .mini-deco-card.c4 { background: #0984e3; transform: rotate(15deg); }
+
         .bot-big {
-            font-size: 22px;
+            font-size: 21px;
             color: #ffffff;
             letter-spacing: 0.8px;
         }
 
+        .bot-sub-note {
+            font-family: Arial, sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
         .btn-yellow, .btn-white, .btn-green, .btn-red {
-            padding: 12px 15px;
-            border-radius: 13px;
+            padding: 13px 16px;
+            border-radius: 14px;
             font-weight: 900;
             font-size: 12px;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             cursor: pointer;
             text-align: center;
-            transition: transform 0.12s ease;
+            transition: transform 0.12s ease, filter 0.12s ease;
         }
-        .btn-yellow { background: #f1c40f; color: #0b130e; border-bottom: 4px solid #b7950b; }
-        .btn-white { background: #ffffff; color: #0f2b19; border-bottom: 4px solid #cbd5e1; }
-        .btn-green { background: #27ae60; color: #ffffff; border-bottom: 4px solid #166534; }
-        .btn-red { background: #d63031; color: #ffffff; border-bottom: 4px solid #991b1b; }
+        .btn-yellow { background: linear-gradient(180deg, #ffe066 0%, #f1c40f 100%); color: #0b130e; border-bottom: 4px solid #b7950b; }
+        .btn-white { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); color: #0f2b19; border-bottom: 4px solid #94a3b8; }
+        .btn-green { background: linear-gradient(180deg, #2ecc71 0%, #27ae60 100%); color: #ffffff; border-bottom: 4px solid #166534; }
+        .btn-red { background: linear-gradient(180deg, #ff5e57 0%, #d63031 100%); color: #ffffff; border-bottom: 4px solid #991b1b; }
+        .btn-yellow:hover, .btn-white:hover, .btn-green:hover, .btn-red:hover { filter: brightness(1.05); }
         .btn-yellow:active, .btn-white:active, .btn-green:active, .btn-red:active { transform: translateY(2px); border-bottom-width: 2px; }
 
         @media (max-width: 720px) {
             .player-config-bar { grid-template-columns: 1fr; }
             .opponents-box { flex-direction: row; align-items: center; justify-content: space-between; }
             .hub-decks { grid-template-columns: 1fr; }
-            .arena-hub { padding: 15px 13px; border-radius: 22px; }
+            .arena-hub { padding: 16px 14px; border-radius: 24px; }
         }
 
         /* --- PANNELLO REGOLE CURATO --- */
@@ -319,7 +436,7 @@
 
         .rules-box {
             width: 100%;
-            max-width: 580px;
+            max-width: 640px;
             background: linear-gradient(175deg, #112217 0%, #070e0a 100%);
             border: 2.5px solid #f1c40f;
             border-radius: 26px;
@@ -390,6 +507,7 @@
         .rule-card.gold { border-color: rgba(241, 196, 15, 0.5); }
         .rule-card.red { border-color: rgba(214, 48, 49, 0.55); }
         .rule-card.green { border-color: rgba(39, 174, 96, 0.5); }
+        .rule-card.blue { border-color: rgba(9, 132, 227, 0.55); }
 
         .rule-card-top {
             display: flex;
@@ -525,7 +643,7 @@
             width: 100vw;
             display: grid;
             grid-template-rows: auto auto 1fr auto;
-            grid-template-columns: 170px 1fr 170px;
+            grid-template-columns: 176px 1fr 176px;
             grid-template-areas:
                 "status status status"
                 "left   top    right"
@@ -539,20 +657,51 @@
         .status-area {
             grid-area: status;
             display: flex;
+            align-items: center;
             justify-content: center;
+            gap: 8px;
             width: 100%;
             margin-bottom: 2px;
+            z-index: 20;
+            flex-wrap: wrap;
         }
 
         #turnIndicator {
-            background: #0b140f;
+            background: rgba(11, 20, 15, 0.95);
             border: 2px solid #f1c40f;
             padding: 6px 18px;
             border-radius: 999px;
             font-size: 12px;
             font-weight: 900;
             letter-spacing: 0.6px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
         }
+
+        .active-color-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(11, 20, 15, 0.95);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .color-orb {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1.5px solid #ffffff;
+            display: inline-block;
+        }
+        .color-orb.red { background: #e74c3c !important; }
+        .color-orb.blue { background: #1e90ff !important; }
+        .color-orb.green { background: #2ecc71 !important; }
+        .color-orb.yellow { background: #f1c40f !important; }
 
         .seat-top {
             grid-area: top;
@@ -561,7 +710,8 @@
             flex-direction: row;
             align-items: flex-start;
             justify-content: space-evenly;
-            gap: 64px;
+            gap: 54px;
+            z-index: 15;
         }
 
         .top-opp-unit {
@@ -570,6 +720,7 @@
             flex-direction: column;
             align-items: center;
             gap: 6px;
+            transition: opacity 0.25s ease;
         }
 
         .seat-left, .seat-right {
@@ -580,42 +731,104 @@
             justify-content: center;
             gap: 8px;
             height: 100%;
+            z-index: 15;
+            transition: opacity 0.25s ease;
         }
         .seat-left { grid-area: left; }
         .seat-right { grid-area: right; }
 
-        .blocked-tag {
-            position: fixed;
-            z-index: 9800;
-            background: #d63031;
-            color: #ffffff;
-            border: 2px solid #ffffff;
+        /* --- STATO AVVERSARIO BLOCCATO (SIA FUORI CHE PER CHI LO SUBISCE) --- */
+        .is-blocked-seat .opp-badge {
+            background: rgba(25, 10, 12, 0.96);
+            border-color: #ff4757;
+            color: #ff8a94;
+            box-shadow: 0 0 18px rgba(255, 71, 87, 0.55);
+        }
+
+        .is-blocked-seat .mini-back-top,
+        .is-blocked-seat .mini-back-side {
+            background: linear-gradient(155deg, #17171c 0%, #09090c 100%) !important;
+            border-color: rgba(255, 71, 87, 0.65) !important;
+            color: #64748b !important;
+            filter: brightness(0.55) saturate(0.25);
+        }
+
+        .opp-blocked-overlay {
+            position: absolute;
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 40;
+            background: rgba(15, 7, 9, 0.92);
+            color: #ff6b81;
+            border: 2px solid #ff4757;
             padding: 5px 12px;
             border-radius: 999px;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 900;
-            letter-spacing: 0.6px;
-            box-shadow: 0 8px 22px rgba(214, 48, 49, 0.55);
+            letter-spacing: 0.7px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75), 0 0 14px rgba(255, 71, 87, 0.45);
             pointer-events: none;
+            white-space: nowrap;
+            animation: popupShake 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        /* Oscuramento interfaccia giocatore locale quando viene bloccato */
+        .player-zone.player-blocked .gold-badge {
+            background: #2f1418;
+            color: #ff8a94;
+            border: 1.5px solid #ff4757;
+        }
+
+        .player-zone.player-blocked #playerHand .card {
+            filter: brightness(0.42) saturate(0.25) !important;
+            border-color: rgba(255, 71, 87, 0.55) !important;
+            pointer-events: none;
+        }
+
+        .player-blocked-banner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 80;
+            background: rgba(14, 7, 9, 0.94);
+            border: 2.5px solid #ff4757;
+            color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85), 0 0 24px rgba(255, 71, 87, 0.55);
+            pointer-events: none;
+            white-space: nowrap;
             animation: popupShake 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
         }
 
         .opp-badge {
-            background: #0b140f;
+            background: rgba(11, 20, 15, 0.95);
             border: 2px solid rgba(255, 255, 255, 0.24);
-            border-radius: 11px;
+            border-radius: 12px;
             padding: 5px 10px;
             display: flex;
             align-items: center;
             gap: 6px;
             font-size: 11px;
-            max-width: 155px;
+            max-width: 168px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
         }
-        .seat-top .opp-badge { max-width: 210px; }
+        .seat-top .opp-badge { max-width: 225px; }
 
         .opp-badge.active-turn {
             border-color: #f1c40f;
-            box-shadow: 0 0 16px rgba(241, 196, 15, 0.5);
+            box-shadow: 0 0 16px rgba(241, 196, 15, 0.55);
+        }
+
+        .opp-badge.uno-alert {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 16px rgba(231, 76, 60, 0.65);
         }
 
         .opp-name {
@@ -634,31 +847,46 @@
             flex-shrink: 0;
         }
 
+        .uno-tag {
+            background: #e74c3c;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 9px;
+            letter-spacing: 0.4px;
+            flex-shrink: 0;
+        }
+
         .top-mini-hand {
+            position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 84px;
-            padding: 0 8px;
+            min-height: 82px;
+            padding: 0 6px;
         }
 
         .mini-back-top {
-            width: 58px;
-            height: 82px;
-            background: #0b140f;
+            width: 54px;
+            height: 78px;
+            background: linear-gradient(155deg, #13281c 0%, #09120d 100%);
             border: 2px solid #ffffff;
-            border-radius: 9px;
+            border-radius: 10px;
             color: #f1c40f;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 10px;
             font-weight: 900;
-            margin: 0 -14px;
+            margin: 0 -15px;
             transform: rotate(var(--mrot, 0deg));
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            transition: filter 0.25s ease, border-color 0.25s ease;
         }
 
         .side-mini-hand {
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -666,48 +894,52 @@
         }
 
         .mini-back-side {
-            width: 82px;
-            height: 54px;
-            background: #0b140f;
+            width: 78px;
+            height: 52px;
+            background: linear-gradient(155deg, #13281c 0%, #09120d 100%);
             border: 2px solid #ffffff;
-            border-radius: 9px;
+            border-radius: 10px;
             color: #f1c40f;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 10px;
             font-weight: 900;
-            margin: -14px 0;
+            margin: -15px 0;
             transform: rotate(var(--srot, 0deg));
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            transition: filter 0.25s ease, border-color 0.25s ease;
         }
 
-        /* Centro con ANELLO DIREZIONE DISCRETO E FLUIDO */
+        /* --- CENTRO CON ANELLO DIREZIONE SEMPRE VISIBILE + LED CUMULO +2/+4 --- */
         #centerArea {
             grid-area: center;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 40px 46px;
+            padding: 46px 56px;
         }
 
         .direction-ring-wrap {
             position: absolute;
             inset: 0;
             margin: auto;
-            width: 244px;
-            height: 244px;
+            width: 294px;
+            height: 294px;
             pointer-events: none;
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0.34;
-            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: 12;
+            opacity: 0.92;
+            filter: drop-shadow(0 0 8px rgba(241, 196, 15, 0.45));
+            transition: transform 0.35s ease, filter 0.35s ease;
         }
 
         .direction-ring-wrap.reverse-flash {
-            opacity: 0.78;
-            transform: scale(1.06);
+            transform: scale(1.12) rotate(15deg);
+            filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1));
         }
 
         .direction-ring-svg {
@@ -715,15 +947,93 @@
             height: 100%;
             overflow: visible;
             transform-origin: 50% 50%;
-            animation: spinCW 14s linear infinite;
+            animation: spinCW 11s linear infinite;
         }
         .direction-ring-svg.ccw {
-            animation: spinCCW 14s linear infinite;
+            animation: spinCCW 11s linear infinite;
+        }
+
+        /* Aura LED, onda e Contatore Cumulo +2 / +4 al centro */
+        .stack-led-aura {
+            position: absolute;
+            width: 256px;
+            height: 176px;
+            border-radius: 36px;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .stack-led-aura::after {
+            content: "";
+            position: absolute;
+            inset: -10px;
+            border-radius: 44px;
+            border: 2px solid transparent;
+            opacity: 0;
+        }
+
+        .stack-led-aura.active-draw2 {
+            opacity: 1;
+            border: 2.5px solid #ff4757;
+            box-shadow:
+                0 0 30px rgba(255, 71, 87, 0.8),
+                0 0 64px rgba(255, 71, 87, 0.45),
+                inset 0 0 28px rgba(255, 71, 87, 0.5);
+            animation: ledPulseRed 0.78s ease-in-out infinite alternate;
+        }
+
+        .stack-led-aura.active-draw2::after {
+            border-color: rgba(255, 94, 87, 0.75);
+            animation: stackWave 1.3s ease-out infinite;
+        }
+
+        .stack-led-aura.active-wild4 {
+            opacity: 1;
+            border: 2.5px solid #f1c40f;
+            box-shadow:
+                0 0 34px rgba(241, 196, 15, 0.9),
+                0 0 72px rgba(231, 76, 60, 0.6),
+                inset 0 0 30px rgba(241, 196, 15, 0.5);
+            animation: ledPulseGold 0.7s ease-in-out infinite alternate;
+        }
+
+        .stack-led-aura.active-wild4::after {
+            border-color: rgba(253, 224, 71, 0.85);
+            animation: stackWave 1.15s ease-out infinite;
+        }
+
+        .stack-counter-pill {
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 25;
+            background: linear-gradient(180deg, #ff5e57 0%, #c0392b 100%);
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 4px 15px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            box-shadow: 0 0 22px rgba(255, 71, 87, 0.9);
+            pointer-events: none;
+            white-space: nowrap;
+            animation: stackPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .stack-counter-pill.wild4-pill {
+            background: linear-gradient(180deg, #ffe066 0%, #f1c40f 100%);
+            color: #0b130e;
+            border-color: #ffffff;
+            box-shadow: 0 0 26px rgba(241, 196, 15, 0.98);
         }
 
         .center-cards {
             position: relative;
-            z-index: 5;
+            z-index: 6;
             display: flex;
             gap: 32px;
             align-items: center;
@@ -738,6 +1048,7 @@
             flex-direction: column;
             align-items: center;
             gap: 8px;
+            z-index: 20;
         }
 
         .game-row { position: relative; width: 100%; display: flex; justify-content: center; }
@@ -762,8 +1073,16 @@
             align-items: center;
             width: 100%;
             max-width: 100vw;
-            min-height: 126px;
-            padding: 4px 14px;
+            min-height: 128px;
+            padding: 6px 14px 4px;
+        }
+
+        .turn-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 38px;
         }
 
         #endTurnBtn {
@@ -771,27 +1090,49 @@
             color: #ffffff;
             border: 2px solid #ffffff;
             border-bottom: 4px solid #14532d;
-            padding: 9px 24px;
+            padding: 8px 22px;
             border-radius: 12px;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 900;
             letter-spacing: 0.7px;
             text-transform: uppercase;
             cursor: pointer;
         }
 
-        /* --- CARTE --- */
+        /* Pulsante CONTESTA fisso a destra */
+        #challengeUnoBtn {
+            position: fixed;
+            right: max(14px, env(safe-area-inset-right));
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1200;
+            background: linear-gradient(180deg, #ff6b6b 0%, #d63031 100%);
+            color: #ffffff;
+            border: 2.5px solid #ffffff;
+            border-bottom: 4px solid #991b1b;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 11.5px;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(214, 48, 49, 0.55);
+            animation: challengePulse 0.75s ease-in-out infinite alternate;
+        }
+
+        /* --- CARTE SENZA MEDAGLIONE --- */
         .card {
             --rot: 0deg;
-            width: 90px;
-            height: 126px;
-            border-radius: 14px;
+            width: 92px;
+            height: 130px;
+            border-radius: 15px;
             border: 2.5px solid #ffffff;
             margin: 0 -18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 33px;
+            font-size: 38px;
             font-weight: 900;
             color: #ffffff;
             position: relative;
@@ -799,14 +1140,15 @@
             opacity: 1 !important;
             filter: none !important;
             transform: rotate(var(--rot));
-            transition: transform 0.14s ease;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.22s ease;
         }
 
         .card.playable {
-            box-shadow: 0 0 0 2px #fde047;
+            box-shadow: 0 0 0 2.5px #fde047, 0 10px 22px rgba(253, 224, 71, 0.28);
         }
 
-        #playerHand .card:hover { transform: translateY(-9px) rotate(var(--rot)); }
+        #playerHand .card:hover { transform: translateY(-10px) rotate(var(--rot)); }
         #playerHand .card:active { transform: translateY(-12px) rotate(var(--rot)); }
 
         .card.shake { animation: cardShake 0.28s ease both !important; }
@@ -815,39 +1157,49 @@
             content: attr(data-val);
             position: absolute;
             font-size: 12.5px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
         }
         .card::before { top: 6px; left: 8px; }
         .card::after { bottom: 6px; right: 8px; transform: rotate(180deg); }
+
+        .yellow::before, .yellow::after {
+            text-shadow: none;
+        }
 
         .card-center {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            line-height: 1.05;
+            line-height: 1;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        .yellow .card-center {
+            text-shadow: none;
         }
 
         .card-tag {
             font-size: 8.5px;
-            letter-spacing: 0.5px;
-            margin-top: 3px;
+            letter-spacing: 0.7px;
+            margin-top: 4px;
             text-transform: uppercase;
             opacity: 0.95;
         }
 
         /* COLORI SEMPRE PIENI */
-        .red { background-color: #d63031 !important; color: #ffffff !important; }
-        .blue { background-color: #0984e3 !important; color: #ffffff !important; }
-        .green { background-color: #27ae60 !important; color: #ffffff !important; }
-        .yellow { background-color: #f1c40f !important; color: #0b130e !important; }
-        .wild, .wild4 { background-color: #181e24 !important; border-color: #f1c40f !important; color: #ffffff !important; }
+        .red { background: linear-gradient(155deg, #e74c3c 0%, #c0392b 100%) !important; color: #ffffff !important; }
+        .blue { background: linear-gradient(155deg, #1e90ff 0%, #0984e3 100%) !important; color: #ffffff !important; }
+        .green { background: linear-gradient(155deg, #2ecc71 0%, #219653 100%) !important; color: #ffffff !important; }
+        .yellow { background: linear-gradient(155deg, #f9d423 0%, #f1c40f 100%) !important; color: #0b130e !important; }
+        .wild, .wild4 { background: linear-gradient(155deg, #232a32 0%, #11161b 100%) !important; border-color: #f1c40f !important; color: #ffffff !important; }
 
         .card-back-classic {
-            width: 92px;
-            height: 128px;
-            background-color: #0b140f !important;
+            width: 94px;
+            height: 132px;
+            background: linear-gradient(155deg, #13281c 0%, #08110c 100%) !important;
             border: 2.5px solid #ffffff;
-            border-radius: 14px;
+            border-radius: 15px;
             color: #f1c40f;
             display: flex;
             flex-direction: column;
@@ -860,6 +1212,12 @@
             gap: 4px;
             cursor: pointer;
             opacity: 1 !important;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+        }
+
+        .card-back-classic.can-draw {
+            border-color: #fde047;
+            box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.55), 0 8px 20px rgba(0, 0, 0, 0.45);
         }
 
         /* --- SLITTAMENTO FLUIDO VERSO IL CENTRO DEL MAZZO --- */
@@ -908,49 +1266,59 @@
         @media (max-width: 720px) {
             #gameArea {
                 grid-template-rows: auto auto 1fr auto;
-                grid-template-columns: 76px 1fr 76px;
+                grid-template-columns: 78px 1fr 78px;
                 padding: max(6px, env(safe-area-inset-top)) 6px max(10px, env(safe-area-inset-bottom));
             }
             #turnIndicator {
                 font-size: 10.5px;
                 padding: 5px 13px;
             }
-            .seat-top { gap: 22px; }
+            .active-color-pill {
+                font-size: 9.5px;
+                padding: 4px 9px;
+            }
+            .seat-top { gap: 18px; }
             .opp-badge {
                 padding: 4px 7px;
-                font-size: 10px;
-                max-width: 115px;
+                font-size: 9.5px;
+                max-width: 118px;
                 gap: 4px;
             }
             .opp-count {
                 padding: 1px 5px;
-                font-size: 9.5px;
+                font-size: 9px;
             }
-            .top-mini-hand { min-height: 66px; }
-            .mini-back-top {
-                width: 42px;
-                height: 60px;
+            .uno-tag {
+                padding: 1px 4px;
                 font-size: 8px;
-                margin: 0 -11px;
+            }
+            .top-mini-hand { min-height: 64px; }
+            .mini-back-top {
+                width: 40px;
+                height: 58px;
+                font-size: 8px;
+                margin: 0 -12px;
             }
             .mini-back-side {
-                width: 56px;
-                height: 38px;
+                width: 54px;
+                height: 36px;
                 font-size: 8px;
-                margin: -11px 0;
+                margin: -12px 0;
             }
-            #centerArea { padding: 26px 26px; }
-            .direction-ring-wrap { width: 184px; height: 184px; }
+            #centerArea { padding: 30px 30px; }
+            .direction-ring-wrap { width: 214px; height: 214px; }
+            .stack-led-aura { width: 182px; height: 128px; border-radius: 26px; }
+            .stack-counter-pill { font-size: 10.5px; padding: 3px 10px; top: 2px; }
             .center-cards { gap: 14px; }
             .card {
                 width: 68px;
                 height: 98px;
-                font-size: 26px;
+                font-size: 28px;
                 margin: 0 -16px;
                 border-radius: 12px;
             }
-            .card::before, .card::after { font-size: 10.5px; }
-            .card-tag { font-size: 7.5px; }
+            .card::before, .card::after { font-size: 10px; }
+            .card-tag { font-size: 7px; }
             .card-back-classic {
                 width: 70px;
                 height: 100px;
@@ -959,6 +1327,13 @@
             }
             .hand { min-height: 106px; padding: 4px 8px; }
             .gold-badge { font-size: 10.5px; padding: 4px 9px; top: -21px; left: 8px; }
+            .player-blocked-banner { font-size: 11px; padding: 8px 14px; }
+            #challengeUnoBtn {
+                right: max(8px, env(safe-area-inset-right));
+                padding: 9px 11px;
+                font-size: 10px;
+                border-radius: 12px;
+            }
         }
 
         /* --- POP-UP / TOAST CON SCOSSA --- */
@@ -1000,17 +1375,14 @@
         }
 
         #masterUnoBtn {
-            background: #e74c3c;
+            background: linear-gradient(180deg, #ff6b6b 0%, #e74c3c 100%);
             color: #ffffff;
-            padding: 12px 22px;
+            padding: 10px 18px;
             border-radius: 999px;
             font-weight: 900;
-            font-size: 12px;
-            position: fixed;
-            bottom: 150px;
-            right: 14px;
+            font-size: 11.5px;
             border: 2px solid #ffffff;
-            z-index: 1000;
+            border-bottom: 3px solid #991b1b;
             cursor: pointer;
             animation: unoBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
         }
@@ -1065,6 +1437,26 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(-360deg); }
         }
+        @keyframes ledPulseRed {
+            0% { transform: scale(0.98); opacity: 0.78; }
+            100% { transform: scale(1.04); opacity: 1; }
+        }
+        @keyframes ledPulseGold {
+            0% { transform: scale(0.98); opacity: 0.82; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+        @keyframes stackWave {
+            0% { transform: scale(0.98); opacity: 0.85; }
+            100% { transform: scale(1.12); opacity: 0; }
+        }
+        @keyframes stackPop {
+            0% { transform: translateX(-50%) scale(0.65); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+        @keyframes challengePulse {
+            0% { transform: translateY(-50%) scale(1); }
+            100% { transform: translateY(-50%) scale(1.07); }
+        }
         @keyframes popupShake {
             0% { transform: scale(0.78) translateX(0); opacity: 0; }
             35% { transform: scale(1.04) translateX(-8px); opacity: 1; }
@@ -1080,7 +1472,7 @@
         }
         @keyframes unoBounce {
             0% { transform: scale(1); }
-            100% { transform: scale(1.08); }
+            100% { transform: scale(1.07); }
         }
     </style>
 </head>
@@ -1090,11 +1482,17 @@
 
     <div id="startScreen">
         <div class="arena-hub">
-            <div class="hub-top">
-                <div class="hub-brand">
-                    <h1 class="hub-logo">MASTER UNO</h1>
+            <div class="hub-hero">
+                <div class="hub-brand-stack">
+                    <div class="hub-title-row">
+                        <h1 class="hub-logo">MASTER UNO</h1>
+                        <span class="hub-season-pill">Arena Live</span>
+                    </div>
+                    <span class="hub-tagline">Sfida gli amici in tempo reale o allenati contro i Bot</span>
                 </div>
-                <button id="openRulesBtn" class="btn-rules">Regole</button>
+                <div class="hub-hero-actions">
+                    <button id="openRulesBtn" class="btn-rules">Regole</button>
+                </div>
             </div>
 
             <div class="player-config-bar">
@@ -1103,7 +1501,7 @@
                     <input type="text" id="nicknameInput" placeholder="Il tuo Nickname">
                 </div>
                 <div class="opponents-box">
-                    <span class="field-caption">Avversari</span>
+                    <span class="field-caption">Numero Avversari</span>
                     <div class="pill-group">
                         <button type="button" class="count-pill" data-opps="1">1</button>
                         <button type="button" class="count-pill" data-opps="2">2</button>
@@ -1115,23 +1513,33 @@
             <div class="hub-decks">
                 <div class="deck-card">
                     <div class="deck-card-head">
-                        <p class="deck-card-title">Online</p>
-                        <span class="deck-dot"></span>
+                        <p class="deck-card-title">Stanza Online</p>
+                        <span class="deck-mode-badge">Invito Rapido</span>
                     </div>
-                    <div id="myPeerId" class="peer-display">----</div>
+                    <div class="peer-code-row">
+                        <div id="myPeerId" class="peer-display">----</div>
+                        <button type="button" id="inviteLinkBtn" class="btn-invite-link" title="Copia link invito con codice stanza">Link Invito</button>
+                    </div>
                     <div id="seatsPreview" class="seats-preview"></div>
-                    <input type="text" id="friendIdInput" placeholder="Inserisci ID Host">
+                    <input type="text" id="friendIdInput" placeholder="CODICE STANZA HOST">
                     <div id="connectBtn" class="btn-white">Entra nella Stanza</div>
                     <div id="startRoomBtn" class="btn-green hidden">Avvia Partita Online</div>
                 </div>
 
-                <div class="deck-card">
+                <div class="deck-card bot-card">
                     <div class="deck-card-head">
-                        <p class="deck-card-title">Bot</p>
-                        <span class="deck-dot" style="background:#f1c40f;"></span>
+                        <p class="deck-card-title">Partita Rapida</p>
+                        <span class="deck-mode-badge" style="color:#4ade80;">Istantanea</span>
                     </div>
-                    <div class="bot-summary-banner">
+                    <div class="bot-arena-preview">
+                        <div class="mini-cards-fan" aria-hidden="true">
+                            <div class="mini-deco-card c1">+2</div>
+                            <div class="mini-deco-card c2">7</div>
+                            <div class="mini-deco-card c3">⇄</div>
+                            <div class="mini-deco-card c4">⊘</div>
+                        </div>
                         <div id="offlineLabel" class="bot-big">TU + 3 BOT</div>
+                        <div class="bot-sub-note">Clicca sui nomi Bot a sinistra per rinominarli</div>
                     </div>
                     <div id="playBotBtn" class="btn-green">Avvia contro Bot</div>
                 </div>
@@ -1144,17 +1552,33 @@
             <div class="rules-header">
                 <div class="rules-title-wrap">
                     <h2 class="rules-title">Regole MasterUno</h2>
-                    <span class="rules-sub">Tutto quello che serve per vincere al tavolo</span>
+                    <span class="rules-sub">Regole ufficiali integrate + varianti del tavolo</span>
                 </div>
                 <span class="rules-pill-tag">1–3 Avversari</span>
             </div>
             <div class="rules-grid">
                 <div class="rule-card gold">
                     <div class="rule-card-top">
+                        <span>📣 Master UNO &amp; Contesta</span>
+                        <span class="rule-badge">+2 PENALITÀ</span>
+                    </div>
+                    <div class="rule-card-desc">Con 2 carte e una carta giocabile premi <strong>MASTER UNO!</strong>. Se un avversario resta a 1 carta senza aver chiamato, premi <strong>CONTESTA</strong> a destra per fargli pescare +2 carte.</div>
+                    <div class="rule-example">Es: avversario a 1 carta senza UNO → CONTESTA → +2</div>
+                </div>
+                <div class="rule-card blue">
+                    <div class="rule-card-top">
+                        <span>🃏 Pesca &amp; Gioco Subito</span>
+                        <span class="rule-badge">PESCA LIBERA</span>
+                    </div>
+                    <div class="rule-card-desc">Puoi pescare 1 carta dal mazzo nel tuo turno. Se la carta pescata è giocabile, puoi calarla subito oppure passare.</div>
+                    <div class="rule-example">Es: peschi 7 Blu su Blu → cali 7 Blu</div>
+                </div>
+                <div class="rule-card gold">
+                    <div class="rule-card-top">
                         <span>⛓️ Catene di Carte</span>
                         <span class="rule-badge">NUMERI E +2</span>
                     </div>
-                    <div class="rule-card-desc">Dopo un numero o un +2 puoi aggiungere altre carte dello stesso valore, poi premi <strong>FINE TURNO</strong>. Blocco, Giro e Cambio Colore non si concatenano.</div>
+                    <div class="rule-card-desc">Dopo un numero o un +2 puoi aggiungere altre carte dello stesso valore, poi premi <strong>FINE TURNO</strong>. Salta, Giro e Cambio Colore non si concatenano.</div>
                     <div class="rule-example">Es: 8 Giallo + 8 Rosso → FINE TURNO</div>
                 </div>
                 <div class="rule-card red">
@@ -1167,11 +1591,11 @@
                 </div>
                 <div class="rule-card green">
                     <div class="rule-card-top">
-                        <span>🚫 Blocco Turno</span>
-                        <span class="rule-badge">SALTA Ø</span>
+                        <span>🚫 Blocco &amp; Giro in 2</span>
+                        <span class="rule-badge">SALTA / GIRO</span>
                     </div>
-                    <div class="rule-card-desc">Con Salta (Ø) blocchi il giocatore successivo mostrando l'avviso <strong>BLOCCATO</strong> sul suo posto.</div>
-                    <div class="rule-example">Il giocatore saltato perde il turno</div>
+                    <div class="rule-card-desc">Salta (⊘) blocca il giocatore successivo oscurando le sue carte. In partita a 2 giocatori, anche Giro (⇄) ti ridà subito il turno.</div>
+                    <div class="rule-example">Es: 1v1 + Giro → giochi ancora tu</div>
                 </div>
                 <div class="rule-card">
                     <div class="rule-card-top">
@@ -1202,6 +1626,10 @@
     <div id="gameArea" class="hidden">
         <div class="status-area">
             <div id="turnIndicator">CARICAMENTO...</div>
+            <div id="activeColorPill" class="active-color-pill">
+                <span id="activeColorOrb" class="color-orb red"></span>
+                <span id="activeColorLabel">ROSSO</span>
+            </div>
         </div>
 
         <div id="seatLeftBox" class="seat-left"></div>
@@ -1209,17 +1637,24 @@
         <div id="seatRightBox" class="seat-right"></div>
 
         <div id="centerArea">
+            <div id="stackLedAura" class="stack-led-aura" aria-hidden="true"></div>
+            <div id="stackCounterPill" class="stack-counter-pill hidden">CUMULO +2</div>
+
             <div id="directionRingWrap" class="direction-ring-wrap" aria-hidden="true">
-                <svg id="directionRingSvg" class="direction-ring-svg" viewBox="0 0 240 240">
-                    <!-- Verso orario discreto -->
+                <svg id="directionRingSvg" class="direction-ring-svg" viewBox="0 0 280 280">
                     <g id="cwArrowGroup">
-                        <path d="M 120 218 A 98 98 0 1 1 178 41" fill="none" stroke="rgba(241, 196, 15, 0.85)" stroke-width="2.2" stroke-dasharray="10 7" stroke-linecap="round"/>
-                        <path d="M 167 45 L 179 42 L 175 30" fill="none" stroke="rgba(241, 196, 15, 0.95)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="140" cy="140" r="126" fill="none" stroke="rgba(241, 196, 15, 0.34)" stroke-width="2" stroke-dasharray="8 8"/>
+                        <path d="M 140 14 A 126 126 0 0 1 262 112" fill="none" stroke="#fde047" stroke-width="3.6" stroke-linecap="round"/>
+                        <polygon points="268,122 251,111 267,102" fill="#fde047"/>
+                        <path d="M 140 266 A 126 126 0 0 1 18 168" fill="none" stroke="#fde047" stroke-width="3.6" stroke-linecap="round"/>
+                        <polygon points="12,158 29,169 13,178" fill="#fde047"/>
                     </g>
-                    <!-- Verso antiorario discreto -->
                     <g id="ccwArrowGroup" class="hidden">
-                        <path d="M 120 218 A 98 98 0 1 0 62 41" fill="none" stroke="rgba(241, 196, 15, 0.85)" stroke-width="2.2" stroke-dasharray="10 7" stroke-linecap="round"/>
-                        <path d="M 73 45 L 61 42 L 65 30" fill="none" stroke="rgba(241, 196, 15, 0.95)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="140" cy="140" r="126" fill="none" stroke="rgba(56, 189, 248, 0.38)" stroke-width="2" stroke-dasharray="8 8"/>
+                        <path d="M 140 14 A 126 126 0 0 0 18 112" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"/>
+                        <polygon points="12,122 29,111 13,102" fill="#38bdf8"/>
+                        <path d="M 140 266 A 126 126 0 0 0 262 168" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"/>
+                        <polygon points="268,158 251,169 267,178" fill="#38bdf8"/>
                     </g>
                 </svg>
             </div>
@@ -1229,14 +1664,19 @@
             </div>
         </div>
 
-        <div class="player-zone">
+        <button type="button" id="challengeUnoBtn" class="hidden">🚨 CONTESTA</button>
+
+        <div id="playerZone" class="player-zone">
             <div class="game-row">
                 <div id="playerBadge" class="gold-badge">TU: 7</div>
+                <div id="playerBlockedBanner" class="player-blocked-banner hidden">🚫 SEI STATO BLOCCATO!</div>
                 <div id="playerHand" class="hand"></div>
             </div>
-            <button id="endTurnBtn" class="hidden">FINE TURNO</button>
+            <div class="turn-actions">
+                <button id="endTurnBtn" class="hidden">FINE TURNO</button>
+                <button id="masterUnoBtn" class="hidden">MASTER UNO!</button>
+            </div>
         </div>
-        <button id="masterUnoBtn" class="hidden">MASTER UNO!</button>
     </div>
 
     <div id="colorPicker" class="hidden">
@@ -1253,6 +1693,7 @@
 
     <script>
         const colors = ["red", "blue", "green", "yellow"];
+        const colorLabels = { red: "ROSSO", blue: "BLU", green: "VERDE", yellow: "GIALLO" };
         const validFullColors = new Set(colors);
         const colorOrder = { red: 0, blue: 1, green: 2, yellow: 3, wild: 4, wild4: 5 };
         const valueOrder = {
@@ -1266,9 +1707,13 @@
 
         const urlParams = new URLSearchParams(window.location.search);
         const hubPlayerParam = urlParams.get("player");
+        const inviteRoomParam = (urlParams.get("room") || urlParams.get("host") || "").trim().toUpperCase();
         let myHackerTag = hubPlayerParam || localStorage.getItem('mv_hacker_tag') || localStorage.getItem('nickname') || localStorage.getItem('username') || "PLAYER_1";
         const nickInput = document.getElementById("nicknameInput");
         nickInput.value = myHackerTag;
+        if (inviteRoomParam) {
+            document.getElementById("friendIdInput").value = inviteRoomParam;
+        }
 
         function getMyNickname() {
             const val = nickInput.value.trim();
@@ -1291,9 +1736,12 @@
         let topCard = null;
         let currentColor = "red";
         let pileTilt = 0;
-        let hasSaidUno = false;
+        let unoSafeSeats = new Set();
+        let unoVulnerableSeat = null;
+        let blockedSeatIndex = null;
         let drawStack = 0;
         let chainedValue = null;
+        let drewThisTurn = false;
         let gameActive = true;
         let winnerSeatIndex = null;
         let hasReportedWin = false;
@@ -1305,7 +1753,6 @@
         let clientConn = null;
         let hostConns = [];
 
-        // --- SISTEMA PUNTI & COLLEGAMENTO HUB ---
         let localUnoStats = JSON.parse(localStorage.getItem("MasterUnoStats")) || {
             played: 0, wins: 0, points: 0
         };
@@ -1357,6 +1804,22 @@
                 const vb = valueOrder[b.value] !== undefined ? valueOrder[b.value] : 99;
                 return va - vb;
             });
+        }
+
+        function syncUnoFlagsForHand(seatIdx) {
+            const seat = seats[seatIdx];
+            if (!seat) return;
+            if (seat.hand.length > 2) {
+                unoSafeSeats.delete(seatIdx);
+                if (unoVulnerableSeat === seatIdx) unoVulnerableSeat = null;
+            } else if (seat.hand.length === 1) {
+                if (!unoSafeSeats.has(seatIdx)) {
+                    unoVulnerableSeat = seatIdx;
+                }
+            } else if (seat.hand.length === 0) {
+                unoSafeSeats.delete(seatIdx);
+                if (unoVulnerableSeat === seatIdx) unoVulnerableSeat = null;
+            }
         }
 
         function setStartExitVisible(visible) {
@@ -1485,6 +1948,27 @@
             }
         });
 
+        function buildInviteUrlForRoom(roomCode) {
+            const cleanCode = (roomCode || "").trim().toUpperCase();
+            const baseUrl = `${window.location.origin}${window.location.pathname}`;
+            return `${baseUrl}?room=${encodeURIComponent(cleanCode)}`;
+        }
+
+        document.getElementById("inviteLinkBtn").onclick = () => {
+            const idText = document.getElementById("myPeerId").innerText.trim();
+            if (!idText || idText === "----") return;
+            const inviteUrl = buildInviteUrlForRoom(idText);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(inviteUrl).then(() => {
+                    showToast(`LINK INVITO COPIATO (${idText})!`);
+                }).catch(() => {
+                    prompt("Copia questo link invito:", inviteUrl);
+                });
+            } else {
+                prompt("Copia questo link invito:", inviteUrl);
+            }
+        };
+
         function buildFreshDeckArray() {
             const fresh = [];
             colors.forEach(c => {
@@ -1516,13 +2000,14 @@
             return deck.pop() || null;
         }
 
-        function drawExactCards(targetHand, count) {
+        function drawExactCards(targetHand, count, seatIdx = null) {
             const totalToDraw = Math.max(0, Math.floor(count));
             for (let k = 0; k < totalToDraw; k++) {
                 const c = drawFromDeck();
                 if (c) targetHand.push(c);
             }
             sortHandByColor(targetHand);
+            if (typeof seatIdx === "number") syncUnoFlagsForHand(seatIdx);
         }
 
         function showToast(m, isAlert = false) {
@@ -1539,25 +2024,32 @@
             setTimeout(() => {
                 t.classList.add('out');
                 setTimeout(() => t.remove(), 260);
-            }, 2100);
+            }, 2200);
         }
 
-        function showBlockedBadgeOnSeat(blockedSeatIdx) {
-            const rect = getSeatTargetRect(blockedSeatIdx);
-            const tag = document.createElement("div");
-            tag.className = "blocked-tag";
-            tag.innerText = "🚫 BLOCCATO";
-            tag.style.left = `${Math.max(12, rect.left + rect.width / 2 - 48)}px`;
-            tag.style.top = `${Math.max(12, rect.top + rect.height / 2 - 14)}px`;
-            document.body.appendChild(tag);
-            setTimeout(() => tag.remove(), 1100);
+        function getSeatContainerEl(seatIndex) {
+            if (seatIndex === mySeatIndex) {
+                return document.getElementById("playerZone");
+            }
+            const total = seats.length;
+            if (total === 2) {
+                return document.querySelector("#seatTopBox .top-opp-unit");
+            } else if (total === 3) {
+                const topIndex = seatIndex === (mySeatIndex + 1) % total ? 0 : 1;
+                return document.querySelectorAll("#seatTopBox .top-opp-unit")[topIndex] || null;
+            } else if (total >= 4) {
+                if (seatIndex === (mySeatIndex + 1) % total) return document.getElementById("seatLeftBox");
+                if (seatIndex === (mySeatIndex + 2) % total) return document.querySelector("#seatTopBox .top-opp-unit");
+                if (seatIndex === (mySeatIndex + 3) % total) return document.getElementById("seatRightBox");
+            }
+            return null;
         }
 
         function getPlayerFrontStartRect() {
             const handEl = document.getElementById("playerHand");
             const rect = handEl ? handEl.getBoundingClientRect() : null;
-            const w = window.innerWidth <= 720 ? 68 : 90;
-            const h = window.innerWidth <= 720 ? 98 : 126;
+            const w = window.innerWidth <= 720 ? 68 : 92;
+            const h = window.innerWidth <= 720 ? 98 : 130;
             if (rect && rect.width > 0) {
                 return {
                     left: rect.left + rect.width / 2 - w / 2,
@@ -1578,18 +2070,7 @@
             if (seatIndex === mySeatIndex) {
                 return getPlayerFrontStartRect();
             }
-            const total = seats.length;
-            let targetEl = null;
-            if (total === 2) {
-                targetEl = document.querySelector("#seatTopBox .top-opp-unit");
-            } else if (total === 3) {
-                const topIndex = seatIndex === (mySeatIndex + 1) % total ? 0 : 1;
-                targetEl = document.querySelectorAll("#seatTopBox .top-opp-unit")[topIndex];
-            } else if (total >= 4) {
-                if (seatIndex === (mySeatIndex + 1) % total) targetEl = document.getElementById("seatLeftBox");
-                else if (seatIndex === (mySeatIndex + 2) % total) targetEl = document.querySelector("#seatTopBox .top-opp-unit");
-                else if (seatIndex === (mySeatIndex + 3) % total) targetEl = document.getElementById("seatRightBox");
-            }
+            const targetEl = getSeatContainerEl(seatIndex);
             if (targetEl) {
                 const rect = targetEl.getBoundingClientRect();
                 return {
@@ -1685,6 +2166,19 @@
         function getNextSeat(fromSeat, steps = 1) {
             const total = seats.length;
             return (((fromSeat + steps * direction) % total) + total) % total;
+        }
+
+        function maybeBotCatchPlayerUno(fromSeat) {
+            if (unoVulnerableSeat !== null && unoVulnerableSeat !== fromSeat && seats[unoVulnerableSeat] && seats[unoVulnerableSeat].hand.length === 1) {
+                const caughtSeatIdx = unoVulnerableSeat;
+                const catcher = seats[fromSeat];
+                if (catcher && catcher.isBot && Math.random() < 0.75) {
+                    drawExactCards(seats[caughtSeatIdx].hand, 2, caughtSeatIdx);
+                    unoVulnerableSeat = null;
+                    unoSafeSeats.delete(caughtSeatIdx);
+                    showToast(`🚨 ${catcher.name.toUpperCase()} TI HA CONTESTATO! +2 CARTE`, true);
+                }
+            }
         }
 
         // --- SCHERMATA VINCITA / SCONFITTA ---
@@ -1792,30 +2286,22 @@
             }
 
             if (isValidMove(card, me.hand.length)) {
-                if (me.hand.length === 2 && !hasSaidUno) {
-                    showToast("NON HAI DETTO MASTERUNO! +2 🃏", true);
-                    drawExactCards(me.hand, 2);
-                    chainedValue = null;
-                    advanceTurnAfterMove(card);
-                    renderGame();
-                    syncState();
-                    scheduleBotIfNeeded();
-                    return;
-                }
-
                 const cardEls = document.querySelectorAll("#playerHand .card");
                 const sourceEl = cardEls[i] || null;
                 const dropColor = resolveSolidColor(card, currentColor);
 
+                blockedSeatIndex = null;
                 me.hand.splice(i, 1);
                 sortHandByColor(me.hand);
+                syncUnoFlagsForHand(mySeatIndex);
                 setTopCard(card);
                 pileTilt = Math.floor(Math.random() * 9) - 4;
-                hasSaidUno = false;
 
                 if (card.value === "draw2") drawStack += 2;
                 if (card.value === "wild4") drawStack += 4;
-                if (card.value === "reverse" && drawStack === 0) direction *= -1;
+                if (card.value === "reverse" && drawStack === 0) {
+                    direction = seats.length === 2 ? direction : direction * -1;
+                }
 
                 if (card.color.includes("wild")) {
                     chainedValue = null;
@@ -1870,19 +2356,24 @@
 
         function advanceTurnAfterMove(lastCard, fromSeat = currentTurn) {
             if (drawStack === 0 && lastCard && lastCard.value === "skip") {
-                const blockedSeat = getNextSeat(fromSeat, 1);
-                showBlockedBadgeOnSeat(blockedSeat);
+                blockedSeatIndex = getNextSeat(fromSeat, 1);
                 currentTurn = getNextSeat(fromSeat, 2);
+            } else if (drawStack === 0 && lastCard && lastCard.value === "reverse" && seats.length === 2) {
+                blockedSeatIndex = getNextSeat(fromSeat, 1);
+                currentTurn = fromSeat;
             } else {
+                blockedSeatIndex = null;
                 currentTurn = getNextSeat(fromSeat, 1);
             }
         }
 
         function finishTurn(lastCard = topCard, sourceEl = null, actorSeatIndex = currentTurn) {
             chainedValue = null;
+            drewThisTurn = false;
             const actingSeat = seats[actorSeatIndex];
 
             if (actingSeat && actingSeat.hand.length === 0) {
+                blockedSeatIndex = null;
                 gameActive = false;
                 winnerSeatIndex = actorSeatIndex;
                 renderGame();
@@ -1915,15 +2406,28 @@
             const bot = seats[botSeatIndex];
             if (!bot || !bot.isBot) return;
 
+            blockedSeatIndex = null;
+            maybeBotCatchPlayerUno(botSeatIndex);
+
             const idx = bot.hand.findIndex(c => isValidMove(c, bot.hand.length));
             if (idx !== -1) {
                 let card = bot.hand.splice(idx, 1)[0];
                 sortHandByColor(bot.hand);
+                if (bot.hand.length <= 2 && Math.random() < 0.8) {
+                    unoSafeSeats.add(botSeatIndex);
+                    if (bot.hand.length === 1) {
+                        unoVulnerableSeat = null;
+                        showToast(`${bot.name.toUpperCase()} GRIDA UNO! 🔥`);
+                    }
+                }
+                syncUnoFlagsForHand(botSeatIndex);
                 setTopCard(card);
                 pileTilt = Math.floor(Math.random() * 9) - 4;
                 if (card.value === "draw2") drawStack += 2;
                 if (card.value === "wild4") drawStack += 4;
-                if (card.value === "reverse" && drawStack === 0) direction *= -1;
+                if (card.value === "reverse" && drawStack === 0) {
+                    direction = seats.length === 2 ? direction : direction * -1;
+                }
                 currentColor = card.color.includes("wild")
                     ? colors[Math.floor(Math.random() * 4)]
                     : resolveSolidColor(card, card.color);
@@ -1933,6 +2437,7 @@
                     if (extraIdx === -1) break;
                     const extraCard = bot.hand.splice(extraIdx, 1)[0];
                     sortHandByColor(bot.hand);
+                    syncUnoFlagsForHand(botSeatIndex);
                     card = extraCard;
                     setTopCard(extraCard);
                     pileTilt = Math.floor(Math.random() * 9) - 4;
@@ -1954,14 +2459,47 @@
             } else {
                 if (drawStack > 0) {
                     const penalty = drawStack;
-                    drawExactCards(bot.hand, penalty);
+                    drawExactCards(bot.hand, penalty, botSeatIndex);
                     showToast(`${bot.name.toUpperCase()} PESCA +${penalty}!`);
                     drawStack = 0;
+                    chainedValue = null;
+                    drewThisTurn = false;
+                    currentTurn = getNextSeat(botSeatIndex, 1);
                 } else {
-                    drawExactCards(bot.hand, 1);
+                    drawExactCards(bot.hand, 1, botSeatIndex);
+                    const drawnCard = bot.hand[bot.hand.length - 1];
+                    if (drawnCard && isValidMove(drawnCard, bot.hand.length)) {
+                        const dIdx = bot.hand.indexOf(drawnCard);
+                        const playedDrawn = bot.hand.splice(dIdx, 1)[0];
+                        sortHandByColor(bot.hand);
+                        syncUnoFlagsForHand(botSeatIndex);
+                        setTopCard(playedDrawn);
+                        pileTilt = Math.floor(Math.random() * 9) - 4;
+                        if (playedDrawn.value === "draw2") drawStack += 2;
+                        if (playedDrawn.value === "wild4") drawStack += 4;
+                        if (playedDrawn.value === "reverse" && drawStack === 0) {
+                            direction = seats.length === 2 ? direction : direction * -1;
+                        }
+                        currentColor = playedDrawn.color.includes("wild")
+                            ? colors[Math.floor(Math.random() * 4)]
+                            : resolveSolidColor(playedDrawn, playedDrawn.color);
+                        showToast(`${bot.name.toUpperCase()} PESCA E CALA LA CARTA!`);
+                        if (bot.hand.length === 0) {
+                            gameActive = false;
+                            winnerSeatIndex = botSeatIndex;
+                            renderGame();
+                            slideCardToCenterDeck(null, playedDrawn, currentColor, botSeatIndex);
+                            openEndGameModal(botSeatIndex);
+                            syncState();
+                            return;
+                        }
+                        finishTurn(playedDrawn, null, botSeatIndex);
+                        return;
+                    }
+                    chainedValue = null;
+                    drewThisTurn = false;
+                    currentTurn = getNextSeat(botSeatIndex, 1);
                 }
-                chainedValue = null;
-                currentTurn = getNextSeat(currentTurn, 1);
                 renderGame();
                 syncState();
                 scheduleBotIfNeeded();
@@ -1981,7 +2519,7 @@
                     html: `<div class="card-center"><span>✦</span><span class="card-tag">COLORE</span></div>`
                 };
             }
-            const v = (card.value === "draw2" ? "+2" : card.value === "wild4" ? "+4" : card.value === "skip" ? "Ø" : card.value === "reverse" ? "⇄" : card.value);
+            const v = (card.value === "draw2" ? "+2" : card.value === "wild4" ? "+4" : card.value === "skip" ? "⊘" : card.value === "reverse" ? "⇄" : card.value);
             const tag = card.value === "draw2" ? "PESCA" : card.value === "wild4" ? "JOLLY" : card.value === "skip" ? "SALTA" : card.value === "reverse" ? "GIRO" : "";
             return {
                 corner: v,
@@ -2018,6 +2556,25 @@
             return html;
         }
 
+        function renderOpponentBadgeHtml(seat) {
+            const isTurn = currentTurn === seat.index && gameActive && !isDealing;
+            const isBlocked = blockedSeatIndex === seat.index && gameActive && !isDealing;
+            const hasUnoCall = unoSafeSeats.has(seat.index) && seat.hand.length <= 2;
+            const isExposed = unoVulnerableSeat === seat.index && seat.hand.length === 1;
+            const statusTag = isBlocked
+                ? `<span class="uno-tag">BLOCCATO</span>`
+                : (hasUnoCall
+                    ? `<span class="uno-tag">UNO!</span>`
+                    : (isExposed ? `<span class="uno-tag">1 CARTA</span>` : ""));
+            return `
+                <div class="opp-badge ${isTurn ? "active-turn" : ""} ${(isExposed || isBlocked) ? "uno-alert" : ""}">
+                    <span class="opp-name">${seat.name}</span>
+                    <span class="opp-count">${seat.hand.length}</span>
+                    ${statusTag}
+                </div>
+            `;
+        }
+
         function renderTopOpponents(topSeats) {
             const box = document.getElementById("seatTopBox");
             if (!box) return;
@@ -2026,14 +2583,14 @@
                 return;
             }
             box.innerHTML = topSeats.map(seat => {
-                const isTurn = currentTurn === seat.index && gameActive && !isDealing;
+                const isBlocked = blockedSeatIndex === seat.index && gameActive && !isDealing;
                 return `
-                    <div class="top-opp-unit">
-                        <div class="opp-badge ${isTurn ? "active-turn" : ""}">
-                            <span class="opp-name">${seat.name}</span>
-                            <span class="opp-count">${seat.hand.length}</span>
+                    <div class="top-opp-unit ${isBlocked ? "is-blocked-seat" : ""}">
+                        ${renderOpponentBadgeHtml(seat)}
+                        <div class="top-mini-hand">
+                            ${renderTopBacks(seat.hand.length)}
+                            ${isBlocked ? `<div class="opp-blocked-overlay">🚫 BLOCCATO</div>` : ""}
                         </div>
-                        <div class="top-mini-hand">${renderTopBacks(seat.hand.length)}</div>
                     </div>
                 `;
             }).join("");
@@ -2043,16 +2600,18 @@
             const box = document.getElementById(containerId);
             if (!box) return;
             if (!seat) {
+                box.classList.remove("is-blocked-seat");
                 box.innerHTML = "";
                 return;
             }
-            const isTurn = currentTurn === seat.index && gameActive && !isDealing;
+            const isBlocked = blockedSeatIndex === seat.index && gameActive && !isDealing;
+            box.classList.toggle("is-blocked-seat", isBlocked);
             box.innerHTML = `
-                <div class="opp-badge ${isTurn ? "active-turn" : ""}">
-                    <span class="opp-name">${seat.name}</span>
-                    <span class="opp-count">${seat.hand.length}</span>
+                ${renderOpponentBadgeHtml(seat)}
+                <div class="side-mini-hand">
+                    ${renderSideBacks(seat.hand.length, position)}
+                    ${isBlocked ? `<div class="opp-blocked-overlay">🚫 BLOCCATO</div>` : ""}
                 </div>
-                <div class="side-mini-hand">${renderSideBacks(seat.hand.length, position)}</div>
             `;
         }
 
@@ -2060,18 +2619,57 @@
             const me = seats[mySeatIndex];
             if (me) sortHandByColor(me.hand);
             const activeSeat = seats[currentTurn];
-            document.getElementById("playerBadge").innerText = `${me.name.toUpperCase()}: ${me.hand.length}`;
+            const iAmBlocked = blockedSeatIndex === mySeatIndex && gameActive && !isDealing;
+            const iHaveUno = unoSafeSeats.has(mySeatIndex) && me.hand.length <= 2;
+
+            const playerZone = document.getElementById("playerZone");
+            const playerBlockedBanner = document.getElementById("playerBlockedBanner");
+            if (playerZone) playerZone.classList.toggle("player-blocked", iAmBlocked);
+            if (playerBlockedBanner) playerBlockedBanner.classList.toggle("hidden", !iAmBlocked);
+
+            document.getElementById("playerBadge").innerText = `${me.name.toUpperCase()}: ${me.hand.length}${iAmBlocked ? " • BLOCCATO" : (iHaveUno ? " • UNO!" : "")}`;
+
+            const solidCol = resolveSolidColor(topCard, currentColor);
+            const orbEl = document.getElementById("activeColorOrb");
+            const lblEl = document.getElementById("activeColorLabel");
+            if (orbEl && lblEl) {
+                orbEl.className = `color-orb ${solidCol}`;
+                lblEl.innerText = colorLabels[solidCol] || solidCol.toUpperCase();
+            }
 
             const stackTag = drawStack > 0 ? ` (+${drawStack})` : "";
-            const chainTag = chainedValue ? ` • CATENA ${chainedValue.toUpperCase()}` : "";
+            const chainTag = chainedValue ? ` • CATENA ${chainedValue.toUpperCase()}` : (drewThisTurn ? " • PESCA SUBITO O PASSA" : "");
             const turnLabel = isDealing
                 ? "🃏 DISTRIBUZIONE CARTE..."
                 : (!gameActive
                     ? "🏁 PARTITA CONCLUSA"
                     : (isMyTurnNow()
                         ? "🟢 IL TUO TURNO"
-                        : `🔴 TURNO: ${(activeSeat ? activeSeat.name : "AVVERSARIO").toUpperCase()}`));
+                        : (iAmBlocked
+                            ? `🚫 SEI STATO BLOCCATO • TURNO: ${(activeSeat ? activeSeat.name : "AVVERSARIO").toUpperCase()}`
+                            : `🔴 TURNO: ${(activeSeat ? activeSeat.name : "AVVERSARIO").toUpperCase()}`)));
             document.getElementById("turnIndicator").innerText = turnLabel + stackTag + chainTag;
+
+            const stackAura = document.getElementById("stackLedAura");
+            const stackPill = document.getElementById("stackCounterPill");
+            if (stackAura && stackPill) {
+                stackAura.classList.remove("active-draw2", "active-wild4");
+                if (drawStack > 0 && gameActive && !isDealing) {
+                    const isWild4Stack = topCard && topCard.value === "wild4";
+                    stackAura.classList.add(isWild4Stack ? "active-wild4" : "active-draw2");
+                    stackPill.classList.remove("hidden", "wild4-pill");
+                    if (isWild4Stack) stackPill.classList.add("wild4-pill");
+                    stackPill.innerText = `⚡ CUMULO +${drawStack}`;
+                } else {
+                    stackPill.classList.add("hidden");
+                }
+            }
+
+            const deckEl = document.getElementById("deck");
+            if (deckEl) {
+                if (isMyTurnNow() && chainedValue === null && !drewThisTurn) deckEl.classList.add("can-draw");
+                else deckEl.classList.remove("can-draw");
+            }
 
             const ringWrap = document.getElementById("directionRingWrap");
             const ringSvg = document.getElementById("directionRingSvg");
@@ -2082,7 +2680,7 @@
                     lastRenderedDirection = direction;
                     if (ringWrap) {
                         ringWrap.classList.add("reverse-flash");
-                        setTimeout(() => ringWrap.classList.remove("reverse-flash"), 450);
+                        setTimeout(() => ringWrap.classList.remove("reverse-flash"), 480);
                     }
                 }
                 if (direction === -1) {
@@ -2119,7 +2717,7 @@
             renderSideOpponent("seatRightBox", rightSeat, "right");
 
             const endTurnBtn = document.getElementById("endTurnBtn");
-            if (isMyTurnNow() && chainedValue !== null) {
+            if (isMyTurnNow() && (chainedValue !== null || drewThisTurn)) {
                 endTurnBtn.classList.remove("hidden");
             } else {
                 endTurnBtn.classList.add("hidden");
@@ -2131,15 +2729,15 @@
             const baseOverlap = isMobile ? -16 : -18;
             const extraTight = me.hand.length > 9 ? Math.max(-34, baseOverlap - (me.hand.length - 9) * 2.2) : baseOverlap;
 
+            let hasPlayableCard = false;
             me.hand.forEach((c, i) => {
                 const d = document.createElement("div");
                 const r = getCardRender(c, c.color);
-                const canPlay = isMyTurnNow() && isValidMove(c, me.hand.length);
+                const canPlay = isMyTurnNow() && !iAmBlocked && isValidMove(c, me.hand.length);
+                if (canPlay) hasPlayableCard = true;
                 d.className = `card ${r.cssClass} ${canPlay ? "playable" : ""}`.trim();
                 d.style.setProperty("--rot", `${fanAngle(i, me.hand.length)}deg`);
                 if (i > 0) d.style.marginLeft = `${extraTight}px`;
-                d.style.opacity = "1";
-                d.style.filter = "none";
                 d.innerHTML = r.html;
                 d.setAttribute('data-val', r.corner);
                 d.onclick = () => playCard(i);
@@ -2155,8 +2753,14 @@
             }
 
             const btnUno = document.getElementById("masterUnoBtn");
-            if (me.hand.length === 2 && isMyTurnNow()) btnUno.classList.remove("hidden");
+            const showMasterUno = gameActive && !isDealing && !iAmBlocked && isMyTurnNow() && me.hand.length === 2 && hasPlayableCard && !unoSafeSeats.has(mySeatIndex);
+            if (showMasterUno) btnUno.classList.remove("hidden");
             else btnUno.classList.add("hidden");
+
+            const challengeBtn = document.getElementById("challengeUnoBtn");
+            const canChallengeOpp = gameActive && !isDealing && unoVulnerableSeat !== null && unoVulnerableSeat !== mySeatIndex && seats[unoVulnerableSeat] && seats[unoVulnerableSeat].hand.length === 1;
+            if (canChallengeOpp) challengeBtn.classList.remove("hidden");
+            else challengeBtn.classList.add("hidden");
         }
 
         window.addEventListener("resize", () => {
@@ -2166,23 +2770,54 @@
         });
 
         document.getElementById("endTurnBtn").onclick = () => {
-            if (!isMyTurnNow() || chainedValue === null) return;
+            if (!isMyTurnNow() || (chainedValue === null && !drewThisTurn)) return;
             finishTurn(topCard, null, mySeatIndex);
+        };
+
+        document.getElementById("challengeUnoBtn").onclick = () => {
+            if (!gameActive || isDealing) return;
+            if (unoVulnerableSeat === null || unoVulnerableSeat === mySeatIndex) return;
+            const target = seats[unoVulnerableSeat];
+            if (!target || target.hand.length !== 1) return;
+            drawExactCards(target.hand, 2, unoVulnerableSeat);
+            const targetName = target.name.toUpperCase();
+            unoVulnerableSeat = null;
+            unoSafeSeats.delete(target.index);
+            showToast(`🚨 CONTESTATO ${targetName}! +2 CARTE!`);
+            renderGame();
+            syncState();
         };
 
         document.getElementById("deck").onclick = () => {
             if (!isMyTurnNow()) return;
+            if (chainedValue !== null) {
+                showToast("HAI UNA CATENA ATTIVA: CALA UN'ALTRA CARTA O PREMI FINE TURNO!", true);
+                return;
+            }
+            if (drewThisTurn) {
+                showToast("HAI GIÀ PESCATO IN QUESTO TURNO!", true);
+                return;
+            }
+            blockedSeatIndex = null;
             const me = seats[mySeatIndex];
             if (drawStack > 0) {
                 const penalty = drawStack;
-                drawExactCards(me.hand, penalty);
+                drawExactCards(me.hand, penalty, mySeatIndex);
                 showToast(`HAI PESCATO +${penalty}!`, true);
                 drawStack = 0;
+                drewThisTurn = false;
+                currentTurn = getNextSeat(mySeatIndex, 1);
             } else {
-                drawExactCards(me.hand, 1);
+                drawExactCards(me.hand, 1, mySeatIndex);
+                const drawnCard = me.hand[me.hand.length - 1];
+                if (drawnCard && isValidMove(drawnCard, me.hand.length)) {
+                    drewThisTurn = true;
+                    showToast("CARTA PESCATA GIOCABILE! CALALA SUBITO O PASSA");
+                } else {
+                    drewThisTurn = false;
+                    currentTurn = getNextSeat(mySeatIndex, 1);
+                }
             }
-            chainedValue = null;
-            currentTurn = getNextSeat(currentTurn, 1);
             renderGame();
             syncState();
             scheduleBotIfNeeded();
@@ -2205,8 +2840,12 @@
                 direction,
                 topCard,
                 currentColor,
+                unoSafeSeats: Array.from(unoSafeSeats),
+                unoVulnerableSeat,
+                blockedSeatIndex,
                 drawStack,
                 chainedValue,
+                drewThisTurn,
                 gameActive,
                 winnerSeatIndex,
                 isDealing
@@ -2221,8 +2860,12 @@
             direction = snap.direction || 1;
             topCard = snap.topCard;
             currentColor = resolveSolidColor(topCard, snap.currentColor);
+            unoSafeSeats = new Set(Array.isArray(snap.unoSafeSeats) ? snap.unoSafeSeats : []);
+            unoVulnerableSeat = snap.unoVulnerableSeat !== undefined ? snap.unoVulnerableSeat : null;
+            blockedSeatIndex = snap.blockedSeatIndex !== undefined ? snap.blockedSeatIndex : null;
             drawStack = snap.drawStack || 0;
             chainedValue = snap.chainedValue || null;
+            drewThisTurn = Boolean(snap.drewThisTurn);
             gameActive = snap.gameActive;
             winnerSeatIndex = snap.winnerSeatIndex !== undefined ? snap.winnerSeatIndex : null;
             isDealing = Boolean(snap.isDealing);
@@ -2302,12 +2945,49 @@
             });
         }
 
+        function connectToRoomCode(rawCode) {
+            const hostId = (rawCode || "").trim().toUpperCase();
+            if (!hostId || !peer) return;
+            const myNick = getMyNickname();
+            isMultiplayer = true;
+            isRoomHost = false;
+            if (clientConn) {
+                try { clientConn.close(); } catch (e) {}
+            }
+            clientConn = peer.connect(hostId, { metadata: { nickname: myNick } });
+
+            clientConn.on("open", () => {
+                showToast(`CONNESSO COME ${myNick}!`);
+            });
+
+            clientConn.on("data", msg => {
+                if (!msg) return;
+                if (msg.type === "ROOM_FULL") {
+                    showToast("STANZA PIENA!", true);
+                } else if (msg.type === "WELCOME") {
+                    mySeatIndex = msg.seatIndex;
+                    seats = msg.seats;
+                    if (seats[mySeatIndex]) seats[mySeatIndex].name = getMyNickname();
+                    renderSeatsPreview();
+                    clientConn.send({ type: "SET_NICK", seatIndex: mySeatIndex, name: seats[mySeatIndex].name });
+                } else if (msg.type === "LOBBY_UPDATE" && msg.seats) {
+                    seats = msg.seats;
+                    renderSeatsPreview();
+                } else if (msg.type === "STATE_SYNC" && msg.snap) {
+                    applySnapshot(msg.snap);
+                }
+            });
+        }
+
         const initPeer = () => {
             const shortId = Math.random().toString(36).substr(2, 5).toUpperCase();
             peer = new Peer(shortId);
             peer.on("open", id => {
                 document.getElementById("myPeerId").innerText = id;
                 buildSeatsForCount(opponentCount);
+                if (inviteRoomParam && inviteRoomParam !== id) {
+                    connectToRoomCode(inviteRoomParam);
+                }
             });
             peer.on("connection", c => {
                 isMultiplayer = true;
@@ -2331,7 +3011,10 @@
             lastRenderedDirection = 1;
             drawStack = 0;
             chainedValue = null;
-            hasSaidUno = false;
+            drewThisTurn = false;
+            unoSafeSeats = new Set();
+            unoVulnerableSeat = null;
+            blockedSeatIndex = null;
             pileTilt = 0;
             topCard = null;
             currentColor = "red";
@@ -2395,6 +3078,7 @@
             closeEndGameModal();
             gameActive = false;
             isDealing = false;
+            blockedSeatIndex = null;
             document.getElementById("gameArea").classList.add("hidden");
             document.getElementById("startScreen").classList.remove("hidden");
             setStartExitVisible(true);
@@ -2417,37 +3101,17 @@
         document.getElementById("connectBtn").onclick = () => {
             const hostId = document.getElementById("friendIdInput").value.trim().toUpperCase();
             if (!hostId || !peer) return;
-            const myNick = getMyNickname();
-            isMultiplayer = true;
-            isRoomHost = false;
-            clientConn = peer.connect(hostId, { metadata: { nickname: myNick } });
-
-            clientConn.on("open", () => {
-                showToast(`CONNESSO COME ${myNick}!`);
-            });
-
-            clientConn.on("data", msg => {
-                if (!msg) return;
-                if (msg.type === "ROOM_FULL") {
-                    showToast("STANZA PIENA!", true);
-                } else if (msg.type === "WELCOME") {
-                    mySeatIndex = msg.seatIndex;
-                    seats = msg.seats;
-                    if (seats[mySeatIndex]) seats[mySeatIndex].name = getMyNickname();
-                    renderSeatsPreview();
-                    clientConn.send({ type: "SET_NICK", seatIndex: mySeatIndex, name: seats[mySeatIndex].name });
-                } else if (msg.type === "LOBBY_UPDATE" && msg.seats) {
-                    seats = msg.seats;
-                    renderSeatsPreview();
-                } else if (msg.type === "STATE_SYNC" && msg.snap) {
-                    applySnapshot(msg.snap);
-                }
-            });
+            connectToRoomCode(hostId);
         };
 
         document.getElementById("masterUnoBtn").onclick = () => {
-            hasSaidUno = true;
-            showToast("MASTERUNO! 🔥");
+            const me = seats[mySeatIndex];
+            if (!me || me.hand.length !== 2) return;
+            unoSafeSeats.add(mySeatIndex);
+            if (unoVulnerableSeat === mySeatIndex) unoVulnerableSeat = null;
+            renderGame();
+            syncState();
+            showToast("MASTERUNO PRENOTATO! 🔥");
         };
     </script>
 </body>
